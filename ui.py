@@ -12,3 +12,5 @@ def printbox ():
             print(uibox[st.box[i][y]],end="")
         print("")
         
+def wait():
+    input("🌸...")
