@@ -16,18 +16,17 @@ def addslab(x):
         st.box[-x][i] = 1
 
 def fillwater():
-    maybefill=[]
-    wall=False
-    for y in range(1,len(st.box)):
-        for x in range(len(st.box[-y])):
-            if st.box[y][x] == 1 and wall==False:
-                wall = True
-            elif wall == True and st.box[y][x] == 0:
-               maybefill.append((y,x))
-            elif wall == True and st.box[y][x] == 1:
-                for i in range(len(maybefill)):
-                    coordy, coordx = maybefill[i]
-                    st.box[coordy][coordx] = 2
-                maybefill = []
+    for y in range(1,len(st.box)+1):
         wall = False
         maybefill = []
+        for x in range(len(st.box[-y])):
+            cell = st.box[-y][x]
+            undercell = st.box[-y+1][x]
+            if cell == 1 and not wall:
+                wall = True
+            elif wall and cell == 0:
+               maybefill.append((-y,x))
+            elif wall and cell == 1 and undercell in (1, 2):
+                for row, coll in maybefill:
+                    st.box[row][coll] = 2
+                maybefill = []
